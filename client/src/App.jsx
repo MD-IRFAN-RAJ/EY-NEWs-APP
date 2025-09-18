@@ -4,7 +4,7 @@ import Header from "./components/Header";
 import AllNews from "./components/AllNews";
 import Footer from "./components/Footer";
 import TopHeadlines from "./components/TopHeadlines";
-import Search from "./components/Search";
+// import Search from "./components/Search";
 import HomePage from "../src/components/MainPage/MainPage";
 
 
@@ -32,7 +32,7 @@ function App() {
             element={
               <ProtectedRoute token={token}>
                 <Header />
-                <Search />
+                {/* <Search /> */}
                 <AllNews />
               </ProtectedRoute>
             }
@@ -42,7 +42,7 @@ function App() {
             element={
               <ProtectedRoute token={token}>
                 <Header />
-                <Search />
+                {/* <Search /> */}
                 <TopHeadlines />
               </ProtectedRoute>
             }
@@ -52,7 +52,7 @@ function App() {
             element={
               <ProtectedRoute token={token}>
                 <Header />
-                <Search />
+                {/* <Search /> */}
                 <CountryNews />
               </ProtectedRoute>
             }
@@ -63,6 +63,6 @@ function App() {
       </BrowserRouter>
     </div>
   );
-}
+}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
 
 export default App;

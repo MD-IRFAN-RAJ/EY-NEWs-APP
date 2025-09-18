@@ -1,85 +1,53 @@
 import React from "react";
+import "./NewsCard.css";
 
-function Card(props) {
+function NewsCard({ title, description, author, source, publishedAt, url, imgUrl }) {
   return (
-    <div className="everything-card mt-10">
-      <div className="everything-card flex flex-wrap p-5 gap-1 mb-1">
-        <b className="title">{props.title}</b>
-        <div className="everything-card-img mx-auto">
-          <img className="everything-card-img" src={props.imgUrl} alt="img" />
-        </div>
-        <div className="description">
-          <p className="description-text leading-7">
-            {props.description?.substring(0, 200)}
-          </p>
-        </div>
-        <div className="info">
-          <div className="source-info flex items-center gap-2">
-            <span className="font-semibold">Source:</span>
-            <a
-              href={props.url}
-              target="_blank"
-              className="link underline break-words"
-            >
-              {props.source.substring(0, 70)}
-            </a>
-          </div>
-          <div className="origin flex flex-col">
-            <p className="origin-item">
-              <span className="font-semibold">Author:</span>
-              {props.author}
-            </p>
-            <p className="origin-item">
-              <span className="font-semibold">Published At:</span>(
-              {props.publishedAt})
-            </p>
-          </div>
-        </div>
+    <div className="news-card">
+      <div className="card-image-container">
+        <img 
+          className="card-image" 
+          src={imgUrl} 
+          alt={title}
+          onError={(e) => {
+            e.target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMzEzODQzIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2UyZThmMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk5vIEltYWdlIEF2YWlsYWJsZTwvdGV4dD48L3N2Zz4=';
+          }}
+        />
+        <div className="card-source">{source}</div>
       </div>
-
-      {/* Added the new card content with styles */}
-      <div className="flex lg:flex-row">
-        <div
-          className="h-48 lg:h-auto lg:w-48 flex-none bg-cover rounded-t lg:rounded-t-none lg:rounded-l text-center overflow-hidden"
-          style={{ backgroundImage: `url(${props.imageUrlLeft})` }}
-          title={props.imageLeftTitle}
-        ></div>
-        <div className="border rounded-b lg:rounded-b-none lg:rounded-r p-4 flex flex-col justify-between leading-normal">
-          <div className="mb-8">
-            <p className="text-sm text-gray-600 flex items-center">
-              {props.memberIcon && (
-                <svg
-                  className="fill-current text-gray-500 w-3 h-3 mr-2"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                >
-                  {props.memberIcon}
-                </svg>
-              )}
-              {props.memberText}
-            </p>
-            <div className="text-gray-900 font-bold text-xl mb-2">
-              {props.cardTitle}
-            </div>
-            <p className="text-gray-700 text-base">{props.cardDescription}</p>
+      
+      <div className="card-content">
+        <h3 className="card-title">{title}</h3>
+        
+        <p className="card-description">
+          {description?.substring(0, 120)}
+          {description && description.length > 120 && '...'}
+        </p>
+        
+        <div className="card-meta">
+          <div className="card-author">
+            <i className="fas fa-user"></i>
+            <span>{author || 'Unknown Author'}</span>
           </div>
-          <div className="flex items-center">
-            {props.authorImage && (
-              <img
-                className="w-10 h-10 rounded-full mr-4"
-                src={props.authorImage}
-                alt="Avatar"
-              />
-            )}
-            <div className="text-sm">
-              <p className="text-gray-900 leading-none">{props.authorName}</p>
-              <p className="text-gray-600">{props.publishedDate}</p>
-            </div>
+          
+          <div className="card-date">
+            <i className="fas fa-calendar-alt"></i>
+            <span>{new Date(publishedAt).toLocaleDateString()}</span>
           </div>
         </div>
+        
+        <a 
+          href={url} 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="card-link"
+        >
+          Read Full Article
+          <i className="fas fa-arrow-right"></i>
+        </a>
       </div>
     </div>
   );
 }
 
-export default Card;
+export default NewsCard;

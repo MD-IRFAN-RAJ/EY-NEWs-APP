@@ -25,6 +25,8 @@
     "react-responsive-carousel": "^3.2.23",
     "react-router-dom": "^6.28.1",
     "react-scripts": "^5.0.1",
+    "react-slick": "^0.30.3",
+    "slick-carousel": "^1.8.1",
     "tailwind": "^4.0.0"
   },
   "devDependencies": {
