@@ -4,13 +4,15 @@ const axios = require("axios");
 const cors = require("cors");
 const app = express();
 const mongoose = require('mongoose');
-const authRoutes = require('../server/routes/auth'); // Correct path to your auth.js file
+const authRoutes = require('../server/routes/auth'); 
 
 // CORS configuration
 app.use(cors({
-   origin: 'http://localhost:5173', // Be cautious with this in production
+   origin: 'https://ey-news-app-display.onrender.com', // Be cautious with this in production
   methods: ['GET', 'POST', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  allowedHeaders: ['Content-Type', 'Authorization'],
+   credentials: true
+   
 }));
 
 app.use(express.urlencoded({ extended: true }));
